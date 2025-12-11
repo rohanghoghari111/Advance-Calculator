@@ -1,0 +1,56 @@
+/* ==========================
+   🌌 FLOATING EMOJIS – FINAL VERSION
+   ========================== */
+
+/* Floating Calculator Icons */
+.floating-emoji {
+  position: absolute;
+  font-size: 1.4rem;
+  opacity: 0.14;
+  will-change: transform, opacity;
+  animation: drift var(--duration) ease-in-out infinite alternate;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+/* Emoji Positions + Movement Targets */
+.floating-emoji:nth-child(1)  { left: 5%;  top: 20%; --tx: 6vw;  --ty: -10vh; --duration: 22s; }
+.floating-emoji:nth-child(2)  { left: 80%; top: 10%; --tx: -8vw; --ty: -6vh;  --duration: 26s; }
+.floating-emoji:nth-child(3)  { left: 40%; top: 70%; --tx: 4vw;  --ty: -12vh; --duration: 20s; }
+.floating-emoji:nth-child(4)  { left: 60%; top: 30%; --tx: -6vw; --ty: -8vh;  --duration: 24s; }
+.floating-emoji:nth-child(5)  { left: 20%; top: 50%; --tx: 8vw;  --ty: -5vh;  --duration: 28s; }
+.floating-emoji:nth-child(6)  { left: 70%; top: 80%; --tx: -7vw; --ty: -14vh; --duration: 23s; }
+.floating-emoji:nth-child(7)  { left: 10%; top: 10%; --tx: 5vw;  --ty: -9vh;  --duration: 30s; }
+.floating-emoji:nth-child(8)  { left: 50%; top: 40%; --tx: -5vw; --ty: -7vh;  --duration: 21s; }
+.floating-emoji:nth-child(9)  { left: 30%; top: 20%; --tx: 7vw;  --ty: -11vh; --duration: 27s; }
+.floating-emoji:nth-child(10) { left: 90%; top: 60%; --tx: -9vw; --ty: -6vh; --duration: 25s; }
+.floating-emoji:nth-child(11) { left: 25%; top: 75%; --tx: 6vw;  --ty: -13vh; --duration: 29s; }
+.floating-emoji:nth-child(12) { left: 65%; top: 15%; --tx: -4vw; --ty: -8vh;  --duration: 24s; }
+.floating-emoji:nth-child(13) { left: 45%; top: 90%; --tx: 3vw;  --ty: -18vh; --duration: 26s; }
+.floating-emoji:nth-child(14) { left: 15%; top: 35%; --tx: 9vw;  --ty: -6vh;  --duration: 22s; }
+.floating-emoji:nth-child(15) { left: 85%; top: 25%; --tx: -6vw; --ty: -10vh; --duration: 28s; }
+.floating-emoji:nth-child(16) { left: 50%; top: 55%; --tx: -3vw; --ty: -9vh;  --duration: 30s; }
+
+/* Smooth Medium-Speed Movement */
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.12;
+  }
+  40% {
+    transform: translate3d(calc(var(--tx) * 0.6), calc(var(--ty) * 0.6), 0) rotate(12deg);
+    opacity: 0.18;
+  }
+  100% {
+    transform: translate3d(var(--tx), var(--ty), 0) rotate(25deg);
+    opacity: 0.12;
+  }
+}
+
+/* Smooth on Low-power devices */
+@media (prefers-reduced-motion: reduce) {
+  .floating-emoji {
+    animation: none;
+    opacity: 0.12;
+    transform: translate3d(0,0,0);
+  }
+}

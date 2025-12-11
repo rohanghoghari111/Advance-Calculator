@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>🧮 Rohan Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(45deg, #0f0f0f, #1f2a40, #0f0f0f);
+            background-size: 300% 300%;
+            animation: gradientBG 18s ease infinite;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .emoji-floating {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.08;
+            animation: floatMove 18s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes floatMove {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-220px) rotate(90deg); }
+            100% { transform: translateY(-420px) rotate(180deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 460px;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 1.4rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 20px rgba(140, 180, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 0 15px #6ab0ff;
+        }
+
+        label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            transition: 0.25s;
+        }
+
+        input:focus, select:focus {
+            box-shadow: 0 0 10px #6ab0ff;
+        }
+
+        button {
+            background: linear-gradient(135deg, #4b79ff, #834bff);
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px #6a8cff;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            font-size: 1.1rem;
+            color: #ffd700;
+            word-wrap: break-word;
+        }
+
+        @media(max-width: 480px) {
+            .container {
+                max-width: 90%;
+                padding: 1.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Emojis -->
+    <script>
+        const emojis = ["7️⃣","8️⃣","9️⃣","➗","4️⃣","5️⃣","6️⃣","✖️","1️⃣","2️⃣","3️⃣","➖","0️⃣","🟰","➕"];
+        for (let i=0;i<emojis.length;i++){
+            for (let j=0;j<3;j++){
+                const span = document.createElement("span");
+                span.classList.add("emoji-floating");
+                span.textContent = emojis[i];
+                span.style.top = Math.random()*95+"%";
+                span.style.left = Math.random()*95+"%";
+                span.style.animationDuration = (14+Math.random()*20)+"s";
+                document.body.appendChild(span);
+            }
+        }
+    </script>
+
+    <div class="container">
+        <h1>🧮 Advance Calculator</h1>
+
+        <form method="POST">
+
+            <label>Select Operation:</label>
+            <select name="operation" id="operationSelect" required>
+                <option value="basic_calc" {% if operation=="basic_calc" %}selected{% endif %}>Expression Calculator</option>
+                <option value="simple_interest" {% if operation=="simple_interest" %}selected{% endif %}>Simple Interest</option>
+                <option value="compound_interest" {% if operation=="compound_interest" %}selected{% endif %}>Compound Interest</option>
+                <option value="emi" {% if operation=="emi" %}selected{% endif %}>EMI Calculator</option>
+            </select>
+
+            <!-- Expression -->
+            <div id="expressionInput" {% if operation != "basic_calc" %}style="display:none;"{% endif %}>
+                <label>Enter Expression:</label>
+                <input type="text" name="expression" placeholder="eg: 34/2 + 7*2" value="{{ expression or '' }}">
+            </div>
+
+            <!-- Financial -->
+            <div id="financialInputs" {% if operation=="basic_calc" or not operation %}style="display:none;"{% endif %}>
+                <label>Principal:</label>
+                <input type="text" name="p" placeholder="Enter Principal Amount" value="{{ p or '' }}">
+
+                <label>Rate (%):</label>
+                <input type="text" name="r" placeholder="Enter Rate in %" value="{{ r or '' }}">
+
+                <label>Time (in months):</label>
+                <input type="number" name="t" value="{{ t or '' }}">
+            </div>
+
+            <button type="submit">Calculate</button>
+        </form>
+
+        <!-- Result Display -->
+        {% if result is not none %}
+            <div class="result-box">
+                <strong>Result:</strong> {{ result }}<br>
+                {% if formula_hint %}
+                    <em>{{ formula_hint }}</em>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <!-- Error Display -->
+        {% if error %}
+            <div class="result-box" style="color: #ff6b6b;">
+                <strong>{{ error }}</strong>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <script>
+        const op = document.getElementById("operationSelect");
+        const expDiv = document.getElementById("expressionInput");
+        const finDiv = document.getElementById("financialInputs");
+
+        op.addEventListener("change", () => {
+            if(op.value==="basic_calc"){
+                expDiv.style.display="block";
+                finDiv.style.display="none";
+            } else{
+                expDiv.style.display="none";
+                finDiv.style.display="block";
+            }
+            document.querySelectorAll("input").forEach(i=>i.value="");
+        });
+    </script>
+
+</body>
+</html>
